@@ -1,6 +1,7 @@
 <?php
-session_start(); require_once "conexion.php";
-if(empty($_SESSION['usuario_id'])){header("Location:index.php");exit;}
+session_start(); require_once "conexion.php"; require_once "patrones/Patrones.php";
+$panelProtegido = new PanelSeguroProxy(new PanelReal());
+if (!$panelProtegido->permitir()) { header("Location:index.php"); exit; }
 $uid=(int)$_SESSION['usuario_id'];
 $s=$conexion->prepare("SELECT * FROM usuarios WHERE id=? LIMIT 1");$s->bind_param("i",$uid);$s->execute();$me=$s->get_result()->fetch_assoc();
 if(!$me){header("Location:logout.php");exit;}

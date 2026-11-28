@@ -33,3 +33,29 @@ El pasajero consulta el estado de su viaje y muestra automáticamente la confirm
 - Al iniciar, la ruta cambia del punto de recogida al destino.
 - La posición del conductor se comparte por `ubicaciones_viaje`; los marcadores de vehículo + persona se actualizan suavemente en ambos mapas.
 - Si la base ya existía, `api.php` crea automáticamente la columna `llego_en` si falta.
+
+
+## Patrones de comportamiento incorporados
+
+Se añadieron los patrones Chain of Responsibility, Command, Interpreter, Iterator,
+Mediator, Memento, Observer, State, Strategy, Template Method y Visitor.
+
+- Implementación: `patrones/Patrones.php`
+- Integración de operaciones: `api.php`
+- Pruebas automatizadas: `tests/test_patrones_comportamiento.php`
+
+### Ejecutar las pruebas
+Desde la carpeta `RideShare`, ejecutar:
+
+```bash
+php tests/test_patrones_comportamiento.php
+```
+
+Las pruebas verifican las reglas de validación, interpretación, recorrido del historial,
+coordinación de eventos, instantáneas, transiciones de estado, tarifas, plantilla de proceso
+y generación de estadísticas.
+
+### Consideraciones
+La tarifa se calcula en el servidor usando los kilómetros de ruta enviados por la interfaz
+y las estrategias configuradas para moto y carro. El valor final se conserva en la tabla
+`viajes` como antes. No se agregaron tablas nuevas ni se modificó el esquema SQL.

@@ -171,7 +171,7 @@ async function requestRide(){
  let rt=await drawRoute(currentPos,{lat:+d.lat,lng:+d.lng});if(!rt)return;
  let precio=price(rt.km,selectedType);
  if(selectedPay==='tarjeta'){let nums=$('#cardForm input')?.value||''; if(!nums){toast('Completa los datos de tarjeta.');return}}
- let res=await post({action:'request',tipo:selectedType,origen:$('#origin').value||'Mi ubicación',destino:$('#destination').value,olat:currentPos.lat,olng:currentPos.lng,dlat:d.lat,dlng:d.lng,pago:selectedPay,precio});
+ let res=await post({action:'request',tipo:selectedType,origen:$('#origin').value||'Mi ubicación',destino:$('#destination').value,olat:currentPos.lat,olng:currentPos.lng,dlat:d.lat,dlng:d.lng,pago:selectedPay,precio,km:rt.km});
  if(res.ok){toast('Solicitud enviada. Buscando conductor…',true);$('#requestBtn').disabled=true;checkPassengerStatus()}
  else toast(res.error||'No se pudo solicitar');
 }
